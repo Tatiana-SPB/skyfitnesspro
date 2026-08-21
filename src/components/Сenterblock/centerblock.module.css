@@ -3,8 +3,7 @@
   -ms-flex-positive: 3;
   flex-grow: 3;
   padding: 60px 140px 0 140px;
-  background-color: #fafafa;
-  width: 1440px;
+  width: 100%;
 }
 
 .top__section {

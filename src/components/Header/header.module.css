@@ -1,5 +1,5 @@
 .header {
-  width: 1440px;
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -8,7 +8,6 @@
   -ms-flex-positive: 3;
   flex-grow: 3;
   padding: 50px 140px 0 140px;
-  background-color: #fafafa;
 }
 
 .header__block {

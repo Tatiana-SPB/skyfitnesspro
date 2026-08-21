@@ -1,6 +1,15 @@
 export interface courseType {
-  _id: number;
-  nameEn: string;
+  _id: string;
+  nameEN: string;
   nameRU: string;
-  course_img: string;
+  description: string;
+  directions: string[];
+  fitting: string[];
+  difficulty: string;
+  durationInDays: number;
+  dailyDurationInMinutes: {
+    from: number;
+    to: number;
+  };
+  workouts: string[];
 }

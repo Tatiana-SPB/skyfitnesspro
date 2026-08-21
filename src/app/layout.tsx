@@ -19,7 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={`${roboto.variable}`}>
-      <body>{children}</body>
+      <body>
+        <div className="container">{children}</div>
+      </body>
     </html>
   );
 }

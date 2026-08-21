@@ -1,11 +1,42 @@
+'use client';
 import Image from 'next/image';
 import styles from './courseItem.module.css';
-import { courseList } from '@/data';
+import { useEffect, useState } from 'react';
+import { courseType } from '@/sharedTypes/sharedTypes';
+import { getallCourses } from '@/services/course/courseApi';
 
 export default function CourseItem() {
+  const [courseList, setCourseList] = useState<courseType[]>([]);
+
+  const banners: Record<string, { cover: string }> = {
+    StepAirobic: {
+      cover: '/img/stepaerobics.jpg',
+    },
+    Yoga: {
+      cover: '/img/yoga.jpg',
+    },
+    Stretching: {
+      cover: '/img/stretching.jpg',
+    },
+    BodyFlex: {
+      cover: '/img/bodyflex.jpg',
+    },
+    Fitness: {
+      cover: '/img/fitness.jpg',
+    },
+  };
+
+  useEffect(() => {
+    getallCourses().then((res) => {
+      setCourseList(res);
+    });
+  }, []);
+
   return (
     <>
       {courseList.map((item) => {
+        const imagePath = banners[item.nameEN]?.cover || 'vercel.svg';
+
         return (
           <article key={item._id} className={styles.product}>
             <button className={styles.product_add}>
@@ -28,8 +59,8 @@ export default function CourseItem() {
               className={styles.product_img}
               width={360}
               height={325}
-              src={item.course_img}
-              alt="yoga"
+              src={imagePath}
+              alt={item.nameRU}
               style={{ objectFit: 'cover' }}
               priority
             />
@@ -55,7 +86,9 @@ export default function CourseItem() {
                       fill="#202020"
                     />
                   </svg>
-                  <p className={styles.product_box_info_text}>25 дней</p>
+                  <p className={styles.product_box_info_text}>
+                    {item.durationInDays} дней
+                  </p>
                 </div>
                 <div className={styles.product_box_info}>
                   <svg
@@ -72,7 +105,10 @@ export default function CourseItem() {
                       fill="#202020"
                     />
                   </svg>
-                  <p className={styles.product_box_info_text}>20-50 мин/день</p>
+                  <p className={styles.product_box_info_text}>
+                    {item.dailyDurationInMinutes.from}-
+                    {item.dailyDurationInMinutes.to} мин/день
+                  </p>
                 </div>
                 <div className={styles.product_box_info}>
                   <svg
@@ -120,7 +156,9 @@ export default function CourseItem() {
                       </clipPath>
                     </defs>
                   </svg>
-                  <p className={styles.product_box_info_text}>Сложность</p>
+                  <p className={styles.product_box_info_text}>
+                    {item.difficulty}
+                  </p>
                 </div>
               </div>
             </div>

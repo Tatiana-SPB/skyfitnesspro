@@ -3,8 +3,7 @@
   -ms-flex-positive: 3;
   flex-grow: 3;
   padding: 60px 140px 0 140px;
-  background-color: #fafafa;
-  width: 1440px;
+  width: 100%;
 }
 
 .descriptionImgBox {
@@ -32,7 +31,7 @@
   height: 100%;
   position: absolute;
   right: 0;
-  top: 0; 
+  top: 0;
   object-fit: cover;
   display: block;
   padding-bottom: 0;
