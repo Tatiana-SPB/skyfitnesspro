@@ -2,12 +2,16 @@ import Link from 'next/link';
 import styles from './header.module.css';
 import Image from 'next/image';
 
-export default function Header() {
+interface HeaderProps {
+  isAuthenticated: boolean;
+}
+
+export default function Header({ isAuthenticated }: HeaderProps) {
   return (
     <>
       <header id="header" className={styles.header}>
         <div className={styles.header__block}>
-          <Link href={'#'}>
+          <Link href={`/skyfitnesspro/main`}>
             <Image
               width={220}
               height={35}
@@ -16,14 +20,12 @@ export default function Header() {
               alt={'logo'}
             />
           </Link>
-          <p className={styles.header__descpiption}>
+          <p className={styles.header__description}>
             Онлайн-тренировки для занятий дома
           </p>
         </div>
-        <button
-          className={styles.header__button}
-        >
-          Войти
+        <button className={styles.header__button}>
+          {isAuthenticated ? 'Имя' : 'Войти'}
         </button>
       </header>
     </>

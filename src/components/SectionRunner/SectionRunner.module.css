@@ -6,54 +6,6 @@
   width: 100%;
 }
 
-/* --- Блок Направления --- */
-.directionsWrapper {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 0 1rem; /* px-4 */
-}
-
-@media (min-width: 1024px) {
-  .directionsWrapper {
-    padding: 0; /* lg:px-0 */
-  }
-}
-
-.heading {
-  font-size: 24px;
-  font-weight: 600; /* font-semibold */
-  line-height: 1.2;
-}
-
-@media (min-width: 768px) {
-  .heading {
-    font-size: 40px; /* md:text-[40px] */
-  }
-}
-
-.directionsGrid {
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 34px;
-  background-color: #bcec30;
-  padding: 1.75rem;
-  border-radius: 28px;
-}
-
-.directionItem {
-  width: 284px;
-  color: black;
-  font-size: 1rem; /* text-lg */
-  line-height: 1.5;
-}
-
-@media (min-width: 768px) {
-  .directionItem {
-    font-size: 1.5rem; /* md:text-2xl */
-  }
-}
-
 /* --- Блок CTA (Начните путь) --- */
 .ctaWrapper {
   position: relative;

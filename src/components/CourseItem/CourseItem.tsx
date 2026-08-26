@@ -4,25 +4,26 @@ import styles from './courseItem.module.css';
 import { useEffect, useState } from 'react';
 import { courseType } from '@/sharedTypes/sharedTypes';
 import { getallCourses } from '@/services/course/courseApi';
+import Link from 'next/link';
 
 export default function CourseItem() {
   const [courseList, setCourseList] = useState<courseType[]>([]);
 
   const banners: Record<string, { cover: string }> = {
-    StepAirobic: {
-      cover: '/img/stepaerobics.jpg',
-    },
     Yoga: {
       cover: '/img/yoga.jpg',
     },
     Stretching: {
       cover: '/img/stretching.jpg',
     },
-    BodyFlex: {
-      cover: '/img/bodyflex.jpg',
-    },
     Fitness: {
       cover: '/img/fitness.jpg',
+    },
+    StepAirobic: {
+      cover: '/img/stepaerobics.jpg',
+    },
+    BodyFlex: {
+      cover: '/img/bodyflex.jpg',
     },
   };
 
@@ -39,22 +40,27 @@ export default function CourseItem() {
 
         return (
           <article key={item._id} className={styles.product}>
-            <button className={styles.product_add}>
-              <svg
-                width="27"
-                height="27"
-                viewBox="0 0 27 27"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
+            {
+              <Link
+                className={styles.product_add}
+                href={`/skyfitnesspro/category/${item._id}`}
               >
-                <path
-                  fillRule="evenodd"
-                  clipRule="evenodd"
-                  d="M13.3333 26.6667C20.6971 26.6667 26.6667 20.6971 26.6667 13.3333C26.6667 5.96954 20.6971 0 13.3333 0C5.96954 0 0 5.96954 0 13.3333C0 20.6971 5.96954 26.6667 13.3333 26.6667ZM12 12V6.66667H14.6667V12H20V14.6667H14.6667V20H12V14.6667H6.66667V12H12Z"
-                  fill="white"
-                />
-              </svg>
-            </button>
+                <svg
+                  width="27"
+                  height="27"
+                  viewBox="0 0 27 27"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M13.3333 26.6667C20.6971 26.6667 26.6667 20.6971 26.6667 13.3333C26.6667 5.96954 20.6971 0 13.3333 0C5.96954 0 0 5.96954 0 13.3333C0 20.6971 5.96954 26.6667 13.3333 26.6667ZM12 12V6.66667H14.6667V12H20V14.6667H14.6667V20H12V14.6667H6.66667V12H12Z"
+                    fill="white"
+                  />
+                </svg>
+              </Link>
+            }
             <Image
               className={styles.product_img}
               width={360}

@@ -1,21 +1,9 @@
-import styles from './sectionCourseDirections.module.css';
+import styles from './SectionRunner.module.css';
 import Image from 'next/image';
 
-export default function SectionCourseDirections() {
+export default function SectionRunner() {
   return (
     <section className={styles.container}>
-      <div className={styles.directionsWrapper}>
-        <h2 className={styles.heading}>Направления</h2>
-
-        <div className={styles.directionsGrid}>
-          <span className={styles.directionItem}>✦ Йога для новичков</span>
-          <span className={styles.directionItem}>✦ Кундалини-йога</span>
-          <span className={styles.directionItem}>✦ Хатха-йога</span>
-          <span className={styles.directionItem}>✦ Классическая йога</span>
-          <span className={styles.directionItem}>✦ Йогатерапия</span>
-          <span className={styles.directionItem}>✦ Аштанга-йога</span>
-        </div>
-      </div>
       <div className={styles.ctaWrapper}>
         <div className={styles.card}>
           <div className={styles.content}>

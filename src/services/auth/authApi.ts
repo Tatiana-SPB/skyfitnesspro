@@ -1,36 +1,73 @@
 import axios from 'axios';
 import { BASE_URL } from '@/services/constants';
 
-type authUserProps = {
+type authProps = {
   email: string;
   password: string;
 };
 
-type authUserReturn = {
+type signInReturn = {
   email: string;
   _id: number;
 };
 
-type regUserProps = {
-  email: string;
-  password: string;
-};
+export async function signIn(userData: authProps): Promise<signInReturn> {
+  try {
+    const response = await axios.post(BASE_URL + '/auth/login', userData, {
+      headers: {
+        'Content-Type': 'text/plain',
+      },
+    });
+    return response.data.user;
+  } catch (error) {
+    let message = 'Неизвестная ошибка при входе';
 
-export const authUser = (data: authUserProps): Promise<authUserReturn> => {
-  return axios.post(BASE_URL + '/auth/login', data, {
-    headers: {
-      'content-type': 'application/json',
-    },
-  });
-};
+    if (axios.isAxiosError(error)) {
+      if (error.response?.data?.error) {
+        message = error.response.data.error;
+      } else if (error.message) {
+        message = error.message;
+      }
+    } else if (error instanceof Error) {
+      message = error.message;
+    }
 
-export const regUser = (data: regUserProps): Promise<authUserReturn> => {
-  return axios.post(BASE_URL + '/auth/register', data, {
-    headers: {
-      'content-type': 'application/json',
-    },
-  });
-};
+    throw new Error(message);
+  }
+}
+
+export async function signUp({
+  email,
+  password,
+}: authProps): Promise<signInReturn> {
+  try {
+    const response = await axios.post(
+      BASE_URL + '/auth/register',
+      { email, password },
+      {
+        headers: {
+          'Content-Type': 'text/plain',
+        },
+      },
+    );
+    return response.data.user;
+  } catch (error) {
+    let message = 'Неизвестная ошибка при входе';
+
+    if (axios.isAxiosError(error)) {
+      if (error.response?.data?.error) {
+        message = error.response.data.error;
+      } else if (error.message) {
+        message = error.message;
+      }
+    } else if (error instanceof Error) {
+      message = error.message;
+    }
+
+    throw new Error(message);
+  }
+}
+
 /*
 type accessTokenType = {
   access: string;
