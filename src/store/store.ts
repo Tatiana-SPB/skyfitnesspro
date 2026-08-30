@@ -1,23 +1,22 @@
-/*import { combineReducers, configureStore } from '@reduxjs/toolkit';
-import { useDispatch, useSelector, useStore } from 'react-redux';
-//import { trackSliceReducer } from '@/store/features/trackSlice';
+import { combineReducers, configureStore } from '@reduxjs/toolkit';
+import { useDispatch, useSelector } from 'react-redux';
 import { authSliceReducer } from '@/store/features/authSlice';
+import { workoutSliceReducer } from './features/workoutSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: combineReducers({
-      // tracks: trackSliceReducer,
+      workouts: workoutSliceReducer,
       auth: authSliceReducer,
     }),
   });
 };
 
 export type AppStore = ReturnType<typeof makeStore>;
-
-type RootState = ReturnType<AppStore['getState']>;
+export type RootState = ReturnType<AppStore['getState']>;
 export type AppDispatch = AppStore['dispatch'];
 
-export const useAppDispatch = useDispatch.withTypes<AppDispatch>();
-export const useAppSelector = useSelector.withTypes<RootState>();
-export const useAppStore = useStore.withTypes<AppStore>();
-*/
+export const useAppDispatch = () => useDispatch<AppDispatch>();
+export const useAppSelector = <TResult>(
+  selector: (state: RootState) => TResult,
+) => useSelector(selector);

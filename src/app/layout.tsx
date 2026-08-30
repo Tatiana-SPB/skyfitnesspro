@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import './globals.css';
+import ReduxProvider from '@/store/ReduxProvider';
 
 const roboto = Roboto({
   variable: '--font-roboto',
@@ -19,9 +20,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className={`${roboto.variable}`}>
-      <body>
-        <div className="container">{children}</div>
-      </body>
+      <ReduxProvider>
+        <body>
+          <div className="container">{children}</div>
+        </body>
+      </ReduxProvider>
     </html>
   );
 }

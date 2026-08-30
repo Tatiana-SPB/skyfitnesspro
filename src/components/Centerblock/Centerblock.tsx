@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import CourseItem from '../CourseItem/CourseItem';
-import styles from './centerblock.module.css';
+import styles from './Centerblock.module.css';
 
 export default function Centerblock() {
   return (

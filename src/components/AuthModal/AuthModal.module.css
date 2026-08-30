@@ -5,24 +5,41 @@
   background-color: #69ec31;
 }
 
-.modal__btnSignup:hover {
-  background-color: #69ec31;
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  inset: 0;
 }
 
-.modal__btnEnter:active {
-  background-color: #69ec31;
+.modalContent {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+
+  animation: fadeIn 0.3s ease-out;
 }
 
-.modal__btnSignup:active {
-  background-color: #69ec31;
-}
-
-.modal__block {
-  position: absolute;
-  z-index: 2;
-  left: calc(50% - (366px / 2));
-  top: calc(50% - (439px / 2));
-  opacity: 1;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .modal__logo {
@@ -63,17 +80,19 @@
 }
 
 .modal__btnSignup {
-  width: 280px;
-  height: 52px;
+  width: 100%;
   background-color: #fff;
-  border: 1px solid #000;
-  border-radius: 46px;
+  border: none;
   font-weight: 400;
   font-size: 18px;
   color: #000;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.modal__btnSignup span {
+  text-decoration: underline;
 }
 
 .login {

@@ -6,7 +6,9 @@ import Image from 'next/image';
 import { courseType } from '@/sharedTypes/sharedTypes';
 import { getCourseById } from '@/services/course/courseApi';
 import SectionRunner from '@/components/SectionRunner/SectionRunner';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { useAppSelector } from '@/store/store';
+import AuthModal from '@/components/AuthModal/AuthModal';
 
 export default function CategoryPage() {
   const [course, setCourse] = useState<courseType>();
@@ -36,6 +38,28 @@ export default function CategoryPage() {
     },
   };
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const authState = useAppSelector((state) => state.auth);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!authState.isAuthenticated) {
+      const savedToken = localStorage.getItem('auth_token');
+      const savedEmail = localStorage.getItem('auth_email');
+
+      if (savedToken && savedEmail) {
+        console.log('Пользователь авторизован через localStorage');
+      }
+    }
+  }, [authState.isAuthenticated]);
+
+  const openAuthModal = () => {
+    if (authState.isAuthenticated) {
+      router.push('/skyfitnesspro/myprofile');
+    }
+    setIsModalOpen(true);
+  };
+
   useEffect(() => {
     if (!id) return;
     getCourseById(id).then((res) => {
@@ -54,7 +78,13 @@ export default function CategoryPage() {
 
   return (
     <>
-      <Header />
+      <Header
+        onOpenModal={openAuthModal}
+        isAuthenticated={authState.isAuthenticated}
+      />
+      {!authState.isAuthenticated && isModalOpen && (
+        <AuthModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      )}
       <section className={styles.container}>
         <div
           className={styles.descriptionImgBox}

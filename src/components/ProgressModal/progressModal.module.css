@@ -1,0 +1,123 @@
+.modal__form input:first-child {
+  margin-bottom: 30px;
+}
+.modal__btnEnter:hover {
+  background-color: #69ec31;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  inset: 0;
+}
+
+.modalContent {
+  background-color: #fff;
+  box-shadow: 0px 4px 67px -12px #00000021;
+  position: relative;
+  width: 426px;
+  border-radius: 30px;
+  padding: 40px;
+}
+
+.progressHeading {
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 110%;
+  letter-spacing: 0%;
+  padding-bottom: 48px;
+}
+
+.progressEntWpapper {
+  height: 347px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+.progressEntWpapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.progressEntWpapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.progressEntWpapper::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 6px;
+}
+
+.progressTitle {
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 110%;
+  letter-spacing: 0px;
+  padding-bottom: 10px;
+}
+
+.progressEnt {
+  width: 320px;
+  height: 52px;
+  opacity: 1;
+  gap: 10px;
+  border-radius: 8px;
+  padding: 16px 18px;
+  border-width: 1px;
+  border: 1px solid #d0cece;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 110%;
+  letter-spacing: 0px;
+}
+
+.progressBtn {
+  margin-top: 34px;
+  width: 100%;
+  opacity: 1;
+  border-radius: 46px;
+  padding: 16px 26px;
+  background: #bcec30;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 110%;
+  letter-spacing: 0px;
+  border: none;
+}
+
+.modalSuccessBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 34px;
+  position: relative;
+  z-index: 10;
+  width: 426px;
+  opacity: 1;
+  gap: 34px;
+  border-radius: 30px;
+  padding: 40px;
+  background: #fff;
+  box-shadow: 0px 4px 67px -12px #00000021;
+}
+
+.modalSuccessText {
+  font-weight: 600;
+  font-size: 40px;
+  line-height: 110%;
+  letter-spacing: 0px;
+  text-align: center;
+}

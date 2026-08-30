@@ -13,3 +13,31 @@ export interface courseType {
   };
   workouts: string[];
 }
+
+export interface workoutType {
+  _id: string;
+  name: string;
+  video: string;
+  exercises: [
+    {
+      name: string;
+      quantity: number;
+      _id: string;
+    },
+  ];
+}
+
+export interface AuthModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export interface ProgressModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export interface HeaderProps {
+  isAuthenticated: boolean;
+  onOpenModal?: () => void;
+}

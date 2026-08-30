@@ -1,41 +1,46 @@
 'use client';
 import AuthModal from '@/components/AuthModal/AuthModal';
+import Centerblock from '@/components/Centerblock/Centerblock';
 import Header from '@/components/Header/Header';
-import Centerblock from '@/components/Сenterblock/Centerblock';
-import { useState } from 'react';
-
-const useAuth = () => ({
-  isAuthenticated: false, // <-- ВСТАВЬ СЮДА реальную проверку (например, из localStorage или cookie)
-  login: async (email: string, password: string) => {
-    // Тут логика отправки на бэкенд и сохранения токена
-    console.log('Login attempt:', email, password);
-    // await api.login(...)
-    // setToken(...)
-  },
-});
+import { useEffect, useState } from 'react';
+import { useAppSelector } from '@/store/store';
+import { useRouter } from 'next/navigation';
+//import WorkoutModal from '@/components/WorkoutModal/WorkoutModal';
 
 export default function MainPage() {
-  const { isAuthenticated, login } = useAuth();
-  //const [isModalOpen, setIsModalOpen] = useState(false);
+  const router = useRouter();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const authState = useAppSelector((state) => state.auth);
 
-  /*const openAuthModal = () => {
-    if (!isAuthenticated) {
-      setIsModalOpen(true);
+  useEffect(() => {
+    if (!authState.isAuthenticated) {
+      const savedToken = localStorage.getItem('auth_token');
+      const savedEmail = localStorage.getItem('auth_email');
+
+      if (savedToken && savedEmail) {
+        console.log('Пользователь авторизован через localStorage');
+      }
     }
-  };*/
+  }, [authState.isAuthenticated]);
+
+  const openAuthModal = () => {
+    if (authState.isAuthenticated) {
+      router.push('/skyfitnesspro/myprofile');
+    }
+    setIsModalOpen(true);
+  };
 
   return (
     <div>
       <Header
-        //openAuthModal={openAuthModal}
-        isAuthenticated={isAuthenticated}
+        onOpenModal={openAuthModal}
+        isAuthenticated={authState.isAuthenticated}
       />
-      {/*<AuthModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        //onLogin={login}
-      />*/}
+      {!authState.isAuthenticated && isModalOpen && (
+        <AuthModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      )}
       <Centerblock />
+      {/*<WorkoutModal />*/}
     </div>
   );
 }

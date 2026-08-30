@@ -1,19 +1,13 @@
-/**'use client';
-
-import { useRef } from 'react';
+'use client';
 import { Provider } from 'react-redux';
 import { makeStore, AppStore } from './store';
+
+const store: AppStore = makeStore();
 
 export default function ReduxProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const storeRef = useRef<AppStore>(null);
-  if (!storeRef.current) {
-    storeRef.current = makeStore();
-  }
-
-  return <Provider store={storeRef.current}>{children}</Provider>;
+  return <Provider store={store}>{children}</Provider>;
 }
-*/
