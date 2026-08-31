@@ -51,12 +51,12 @@ export default function VideoPage() {
             <input type="range" className={styles.exercisesInput}></input>
           </div>
           <button className={styles.userLogout}>Заполнить свой прогресс</button>
-          {isModalProgressOpen && (
+          {/*isModalProgressOpen && (
             <ProgressModal
               isProgressOpen={isModalProgressOpen}
               onProgressClose={() => setIsModalProgressOpen(false)}
             />
-          )}
+          )*/}
         </div>
       </section>
     </>

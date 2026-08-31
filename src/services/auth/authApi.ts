@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { BASE_URL } from '@/services/constants';
+import { UserType } from '@/sharedTypes/sharedTypes';
 
 type authProps = {
   email: string;
@@ -34,22 +35,12 @@ export async function signUp({ email, password }: authProps) {
   );
 }
 
-type accessTokenType = {
-  access: string;
-};
-
-type refreshTokensType = {
-  refresh: string;
-};
-
-type tokensType = accessTokenType & refreshTokensType;
-
-export const getTokens = (data: authProps): Promise<tokensType> => {
-  return axios.post(BASE_URL + '/user/token/', data).then((res) => res.data);
-};
-
-export const refreshToken = (refresh: string): Promise<accessTokenType> => {
-  return axios
-    .post(BASE_URL + '/user/token/refresh/', { refresh })
-    .then((res) => res.data);
+export const getUserInfo = (token: string): Promise<UserType> => {
+  return axios(BASE_URL + `/api/fitness/users/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }).then((res) => {
+    return res.data.user;
+  });
 };

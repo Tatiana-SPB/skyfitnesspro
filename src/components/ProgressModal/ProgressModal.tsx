@@ -35,7 +35,7 @@ export default function ProgressModal({ isOpen, onClose }: ProgressModalProps) {
     setProgressValues(['', '', '', '', '']);
     setTimeout(() => {
       onClose();
-    }, 5000);
+    }, 3000);
   };
 
   const handleOverlayClick = () => {
@@ -47,7 +47,7 @@ export default function ProgressModal({ isOpen, onClose }: ProgressModalProps) {
       const timer = setTimeout(() => {
         setIsSuccessOpen(false);
         router.push('/skyfitnesspro/main');
-      }, 5000);
+      }, 3000);
 
       return () => clearTimeout(timer);
     }

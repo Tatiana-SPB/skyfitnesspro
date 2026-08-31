@@ -1,12 +1,12 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { authSliceReducer } from '@/store/features/authSlice';
-import { workoutSliceReducer } from './features/workoutSlice';
+import { courseSliceReducer } from './features/courseSlice';
 
 export const makeStore = () => {
   return configureStore({
     reducer: combineReducers({
-      workouts: workoutSliceReducer,
+      course: courseSliceReducer,
       auth: authSliceReducer,
     }),
   });
