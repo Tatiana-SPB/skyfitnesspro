@@ -3,7 +3,7 @@ module.exports = {
     return [
       {
         source: '/',
-        destination: '/skyfitnesspro/main',
+        destination: '/courses/main',
         permanent: true,
       },
     ];

@@ -1,123 +1,121 @@
-.modal__form input:first-child {
-  margin-bottom: 30px;
-}
-.modal__btnEnter:hover {
-  background-color: #69ec31;
-}
-
-.modalOverlay {
+.progressModal {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  width: 100vw;
+  height: 100vh;
+  background-color: rgb(0 0 0 / 0.2);
+  opacity: 50;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 999;
-  inset: 0;
+  z-index: 1000;
 }
 
-.modalContent {
-  background-color: #fff;
-  box-shadow: 0px 4px 67px -12px #00000021;
-  position: relative;
-  width: 426px;
+.progressModal__container {
   border-radius: 30px;
+  box-shadow: 0px 4px 67px -12px rgba(0, 0, 0, 0.13);
+  background: rgba(255, 255, 255, 1);
   padding: 40px;
+  width: 426px;
 }
 
-.progressHeading {
-  font-weight: 400;
+.progressModal__box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.progressModal__title {
+  color: rgba(0, 0, 0, 1);
   font-size: 32px;
+  font-weight: 400;
   line-height: 110%;
   letter-spacing: 0%;
+  text-align: left;
   padding-bottom: 48px;
 }
 
-.progressEntWpapper {
-  height: 347px;
+.progressModal__unit {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  width: 100%;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.progressEntWpapper::-webkit-scrollbar {
-  width: 6px;
-}
-
-.progressEntWpapper::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-.progressEntWpapper::-webkit-scrollbar-thumb {
-  background: #000;
-  border-radius: 6px;
-}
-
-.progressTitle {
-  font-weight: 400;
+.input__text {
+  color: rgba(0, 0, 0, 1);
   font-size: 18px;
+  font-weight: 400;
   line-height: 110%;
   letter-spacing: 0px;
-  padding-bottom: 10px;
+  text-align: left;
 }
 
-.progressEnt {
-  width: 320px;
-  height: 52px;
-  opacity: 1;
-  gap: 10px;
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.progressModal__input {
+  width: 100%;
+  border: 1px solid rgba(208, 206, 206, 1);
   border-radius: 8px;
   padding: 16px 18px;
-  border-width: 1px;
-  border: 1px solid #d0cece;
-  font-weight: 400;
+  color: rgba(208, 206, 206, 1);
   font-size: 18px;
+  font-weight: 400;
   line-height: 110%;
   letter-spacing: 0px;
+  text-align: left;
+  color: rgba(0, 0, 0, 1);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 110%;
+  letter-spacing: 0px;
+  text-align: left;
 }
 
-.progressBtn {
-  margin-top: 34px;
-  width: 100%;
-  opacity: 1;
+.progressModal__button {
   border-radius: 46px;
-  padding: 16px 26px;
-  background: #bcec30;
-  font-weight: 400;
+  border: 1px solid rgba(188, 236, 48, 1);
+  background: rgba(188, 236, 48, 1);
+  color: rgba(0, 0, 0, 1);
   font-size: 18px;
-  line-height: 110%;
-  letter-spacing: 0px;
-  border: none;
-}
-
-.modalSuccessBox {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 34px;
-  position: relative;
-  z-index: 10;
-  width: 426px;
-  opacity: 1;
-  gap: 34px;
-  border-radius: 30px;
-  padding: 40px;
-  background: #fff;
-  box-shadow: 0px 4px 67px -12px #00000021;
-}
-
-.modalSuccessText {
-  font-weight: 600;
-  font-size: 40px;
+  font-weight: 400;
   line-height: 110%;
   letter-spacing: 0px;
   text-align: center;
+  padding: 16px 26px 16px 26px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 34px;
+}
+
+.progressModal__button:hover {
+  background: rgba(198, 255, 0, 1);
+}
+
+.progressModal__button:invalid {
+  color: rgba(153, 153, 153, 1);
+  background: rgba(247, 247, 247, 1);
+}
+
+.progressModal__button:active {
+  color: rgba(255, 255, 255, 1);
+  background: rgba(0, 0, 0, 1);
+}
+
+@media (max-width: 759px) {
+  .progressModal__container {
+    width: 343px;
+  }
+
+  .name__text {
+    font-size: 16px;
+  }
+
+  .subtitle__text {
+    font-size: 14px;
+  }
 }

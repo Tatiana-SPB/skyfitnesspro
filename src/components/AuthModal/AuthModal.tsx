@@ -1,197 +1,193 @@
 'use client';
 
-import Link from 'next/link';
-import styles from './AuthModal.module.css';
-import { useState } from 'react';
-import { signIn, signUp } from '@/services/auth/authApi';
-import { useRouter } from 'next/navigation';
-import { AxiosError } from 'axios';
-import classNames from 'classnames';
 import Image from 'next/image';
-import { AuthModalProps } from '@/sharedTypes/sharedTypes';
-import { validatePassword } from '@/utils/passwordValidation';
+import styles from './AuthModal.module.css';
+import Link from 'next/link';
+import classnames from 'classnames';
 import { useDispatch } from 'react-redux';
-import { setAuthSuccess } from '@/store/features/authSlice';
+import { useState } from 'react';
+import { getUserInfo, signIn, signUp } from '@/services/auth/authApi';
+import { AxiosError } from 'axios';
+import { getUserNameByEmail } from '@/utils/croppingLines';
+import { toastInfo } from '@/hooks/funcToast';
+import { setVisibleAuthModal } from '@/store/features/courseSlice';
+import { setToken, setUser, setUserName } from '@/store/features/authSlice';
 
-type FormData = {
-  email: string;
-  password: string;
-  confirmPassword?: string;
-};
-
-export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
-  const router = useRouter();
+export default function AuthModal() {
   const dispatch = useDispatch();
+  const [isSignIn, setIsSignIn] = useState(false);
+  const [error, setError] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [repeatPassword, setRepeatPassword] = useState('');
+  const [disabled, setDisabled] = useState(false);
 
-  const [formData, setFormData] = useState<FormData>({
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
-
-  const [isSignUp, setIsSignUp] = useState(false);
-  const [passwordErrors, setPasswordErrors] = useState<string[]>([]);
-  const [errorMessage, setErrorMessage] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-
-    if (name === 'password') {
-      const validation = validatePassword(value);
-      setPasswordErrors(validation.errors);
-    }
+  const hadleCloseAuthModal = () => {
+    dispatch(setVisibleAuthModal(false));
   };
 
-  const onSubmit = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const changeAuthModal = () => {
+    setIsSignIn(!isSignIn);
+  };
+
+  const onChangeEmail = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+  };
+
+  const onChangePassword = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setPassword(e.target.value);
+  };
+
+  const onChangeRepeatPassword = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setRepeatPassword(e.target.value);
+  };
+
+  const onSubmitSignIn = (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+  ) => {
     e.preventDefault();
-    setErrorMessage('');
+    setError('');
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setErrorMessage('Введите корректный Email');
-      return;
+    if (!email.trim() && !password.trim()) {
+      return setError('Необходимо заполнить все поля.');
+    } else if (!email.trim()) {
+      return setError('Введите адрес эл.почты.');
+    } else if (!password.trim()) {
+      return setError('Введите пароль');
     }
 
-    if (isSignUp) {
-      const validation = validatePassword(formData.password);
-      if (!validation.isValid) {
-        setPasswordErrors(validation.errors);
-        return;
-      }
+    setDisabled(true);
 
-      if (formData.password !== formData.confirmPassword) {
-        setErrorMessage('Пароли не совпадают');
-        return;
-      }
-    } else {
-      if (formData.password.length < 6 && passwordErrors.length > 0) {
-        setErrorMessage('Длина пароля должна быть не менее 6 символов');
-      }
-    }
-
-    setIsLoading(true);
-
-    try {
-      let result;
-      if (!isSignUp) {
-        result = await signIn({
-          email: formData.email,
-          password: formData.password,
-        });
-        dispatch(
-          setAuthSuccess({ email: formData.email, token: result.data.token }),
-        );
-        router.push('/skyfitnesspro/main');
-        onClose();
-      } else {
-        result = await signUp({
-          email: formData.email,
-          password: formData.password,
-        });
-
-        setErrorMessage('');
-        setPasswordErrors([]);
-        setFormData({ email: '', password: '', confirmPassword: '' });
-        setIsSignUp(false);
-      }
-    } catch (error) {
-      let msg = 'Произошла ошибка';
-
-      if (error instanceof AxiosError) {
-        msg = error.message;
-      }
-      setErrorMessage(msg);
-    } finally {
-      setIsLoading(false);
-    }
+    signIn({ email, password })
+      .then((res) => {
+        dispatch(setToken(res.token));
+        dispatch(setVisibleAuthModal(false));
+        return getUserInfo(res.token);
+      })
+      .then((response) => {
+        dispatch(setUser(response));
+        dispatch(setUserName(getUserNameByEmail(response.email)));
+        toastInfo('Авторизация прошла успешно!');
+      })
+      .catch((error) => {
+        if (error instanceof AxiosError) {
+          if (error.response) {
+            setError(error.response.data.message);
+          } else if (error.request) {
+            setError('Отсутствует интернет. Попробуйте позже');
+          } else {
+            setError('Неизвестная ошибка');
+          }
+        }
+      })
+      .finally(() => {
+        setDisabled(false);
+      });
   };
 
-  if (!isOpen) return null;
+  const onSubmitSignUp = (
+    e: React.MouseEvent<HTMLButtonElement, MouseEvent>,
+  ) => {
+    e.preventDefault();
+
+    setError('');
+
+    if (!email.trim() || !password.trim() || !repeatPassword.trim()) {
+      return setError('Необходимо заполнить все поля.');
+    }
+
+    if (password.trim() !== repeatPassword.trim()) {
+      return setError('Пароли не совпадают.');
+    }
+
+    setDisabled(true);
+
+    signUp({ email, password })
+      .then(() => {
+        setIsSignIn(false);
+        toastInfo('Регистрация прошла успешно!');
+      })
+      .catch((error) => {
+        if (error instanceof AxiosError) {
+          if (error.response) {
+            setError(error.response.data.message);
+          } else if (error.request) {
+            setError('Отсутствует интернет. Попробуйте позже');
+          } else {
+            setError('Неизвестная ошибка');
+          }
+        }
+      })
+      .finally(() => {
+        setDisabled(false);
+      });
+  };
 
   return (
-    <div className={styles.modalOverlay} onClick={onClose}>
-      <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-        <Link href="/skyfitnesspro/main">
-          <div className={styles.modal__logo}>
+    <div className={styles.authModal} onClick={hadleCloseAuthModal}>
+      <div
+        className={styles.authModalContainer}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.authModal__logo}>
+          <Link
+            className={styles.logo__link}
+            href="/courses/main"
+            onClick={hadleCloseAuthModal}
+          >
             <Image
               width={220}
               height={35}
               className={styles.logo__image}
               src="/img/logo.png"
-              alt="logo"
+              alt={'logo'}
             />
-          </div>
-        </Link>
-        <input
-          className={classNames(styles.modal__input, styles.login)}
-          type="text"
-          name="email"
-          placeholder="Email"
-          onChange={handleChange}
-          value={formData.email}
-        />
-        <input
-          className={styles.modal__input}
-          type="password"
-          name="password"
-          placeholder="Пароль"
-          onChange={handleChange}
-          value={formData.password}
-        />
-
-        {isSignUp && (
+          </Link>
+        </div>
+        <div className={styles.authModal__inputs}>
           <input
-            className={styles.modal__input}
-            type="password"
-            name="confirmPassword"
-            placeholder="Повторите пароль"
-            onChange={handleChange}
-            value={formData.confirmPassword || ''}
+            className={classnames(styles.authModal__input, styles.login)}
+            type="text"
+            name="login"
+            placeholder={isSignIn ? 'Эл. почта' : 'Логин'}
+            onChange={onChangeEmail}
           />
-        )}
-
-        <div className={styles.errorContainer}>{errorMessage}</div>
-        {passwordErrors.length > 0 && (
-          <ul className={styles.passwordErrors}>
-            {passwordErrors.map((err, idx) => (
-              <li key={idx} style={{ color: 'red', fontSize: '0.8rem' }}>
-                {err}
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <button
-          className={styles.modal__btnEnter}
-          onClick={onSubmit}
-          disabled={isLoading}
-          type="button"
-        >
-          {isLoading
-            ? 'Обработка...'
-            : isSignUp
-              ? 'Зарегистрироваться'
-              : 'Войти'}
-        </button>
-        <button
-          type="button"
-          onClick={() => setIsSignUp(!isSignUp)}
-          className={styles.modal__btnSignup}
-        >
-          {isSignUp ? (
-            <>
-              {'Уже есть аккаунт?   '}
-              <span className={styles.underline}>Войти</span>
-            </>
+          <input
+            className={classnames(styles.authModal__input, styles.password)}
+            type={isSignIn ? 'text' : 'password'}
+            name="password"
+            placeholder="Пароль"
+            onChange={onChangePassword}
+          />
+          {isSignIn ? (
+            <input
+              className={classnames(styles.authModal__input, styles.password)}
+              type="text"
+              name="password"
+              placeholder="Повторите пароль"
+              onChange={onChangeRepeatPassword}
+            />
           ) : (
-            <>
-              {'Нет аккаунта?   '}
-              <span className={styles.underline}>Зарегистрироваться</span>
-            </>
+            <></>
           )}
-        </button>
+        </div>
+        <div className={styles.errorContainer}>{error}</div>
+        <div className={styles.authModal__buttons}>
+          <button
+            className={styles.authModal__btnSignin}
+            disabled={disabled}
+            onClick={isSignIn ? onSubmitSignUp : onSubmitSignIn}
+          >
+            {isSignIn ? 'Зарегистрироваться' : 'Войти'}
+          </button>
+          <button
+            className={styles.authModal__btnSignup}
+            onClick={changeAuthModal}
+            disabled={disabled}
+          >
+            {isSignIn ? 'Войти' : 'Зарегистрироваться'}
+          </button>
+        </div>
       </div>
     </div>
   );

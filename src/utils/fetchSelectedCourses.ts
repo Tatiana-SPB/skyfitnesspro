@@ -1,4 +1,5 @@
 import { CourseType } from '@/sharedTypes/types';
+
 export function fetchSelectedCourses(
   allCourse: CourseType[],
   coursesId: string[],

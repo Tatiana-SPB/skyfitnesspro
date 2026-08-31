@@ -1,24 +1,31 @@
-
-import { CourseProgressType, courseType, WorkoutProgressType, WorksType } from '@/sharedTypes/sharedTypes';
+import {
+  CourseProgressType,
+  CourseType,
+  WorkoutProgressType,
+  WorksType,
+} from '@/sharedTypes/types';
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 type initialStateType = {
-  allCourses: courseType[];
+  allCourses: CourseType[];
   fetchIsLoading: boolean;
   fetchError: string;
   visibleAuthModal: boolean;
   visiblePopUser: boolean;
   visibleProgressModal: boolean;
   visibleChekProgress: boolean;
-  selectedCourses: courseType[];
+  visibleRemoveProgress: boolean;
+  selectedCourses: CourseType[];
   selectedWorkout: WorksType | null;
   selectCoursName: string;
   selectCourseId: string;
   selectWorkoutId: string;
+  messageAllCourses: string;
   courseProgress: CourseProgressType | null;
   workoutProgress: WorkoutProgressType | null;
   courseWorkouts: WorksType[];
   idSelectedCourses: string[];
+  removeCheck: boolean;
 };
 
 const initialState: initialStateType = {
@@ -29,22 +36,25 @@ const initialState: initialStateType = {
   visiblePopUser: false,
   visibleProgressModal: false,
   visibleChekProgress: false,
+  visibleRemoveProgress: false,
   selectedCourses: [],
   selectedWorkout: null,
   selectCoursName: '',
   selectCourseId: '',
   selectWorkoutId: '',
+  messageAllCourses: '',
   courseProgress: null,
   workoutProgress: null,
   courseWorkouts: [],
   idSelectedCourses: [],
+  removeCheck: false,
 };
 
 const courseSlice = createSlice({
   name: 'courses',
   initialState,
   reducers: {
-    setAllCourses: (state, action: PayloadAction<courseType[]>) => {
+    setAllCourses: (state, action: PayloadAction<CourseType[]>) => {
       state.allCourses = action.payload;
     },
     setFetchIsLoading: (state, action: PayloadAction<boolean>) => {
@@ -53,7 +63,7 @@ const courseSlice = createSlice({
     setFetchError: (state, action: PayloadAction<string>) => {
       state.fetchError = action.payload;
     },
-    setSelectedCourses: (state, action: PayloadAction<courseType[]>) => {
+    setSelectedCourses: (state, action: PayloadAction<CourseType[]>) => {
       state.selectedCourses = action.payload;
     },
     setIdSelectedCourses: (state, action: PayloadAction<string[]>) => {
@@ -94,6 +104,15 @@ const courseSlice = createSlice({
     setVisibleChekProgress: (state, action: PayloadAction<boolean>) => {
       state.visibleChekProgress = action.payload;
     },
+    setVisibleRemoveProgress: (state, action: PayloadAction<boolean>) => {
+      state.visibleRemoveProgress = action.payload;
+    },
+    setMessageAllCourse: (state, action: PayloadAction<string>) => {
+      state.messageAllCourses = action.payload;
+    },
+    setRemoveCheck: (state, action: PayloadAction<boolean>) => {
+      state.removeCheck = action.payload;
+    },
   },
 });
 
@@ -105,6 +124,7 @@ export const {
   setVisiblePopUser,
   setVisibleProgressModal,
   setVisibleChekProgress,
+  setVisibleRemoveProgress,
   setSelectedCourses,
   setSelectedWorkout,
   setCourseWorkouts,
@@ -114,5 +134,7 @@ export const {
   setSelectCourseName,
   setCourseProgress,
   setWorkoutProgress,
+  setMessageAllCourse,
+  setRemoveCheck,
 } = courseSlice.actions;
 export const courseSliceReducer = courseSlice.reducer;

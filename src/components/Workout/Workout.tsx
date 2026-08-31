@@ -1,24 +1,28 @@
 'use client';
 
 import { calculatingProgress } from '@/utils/calculatingProgress';
-import styles from '../WorkoutModal/workoutModal.module.css';
+import styles from './workout.module.css';
+import { WorkoutProgressType, WorksType } from '@/sharedTypes/types';
 import { useAppSelector } from '@/store/store';
 import { getNameExercise } from '@/utils/croppingLines';
 import { useEffect, useState } from 'react';
 import ProgressModal from '../ProgressModal/ProgressModal';
 import { useDispatch } from 'react-redux';
-import { AxiosError } from 'axios';
-import { WorkoutProgressType, WorksType } from '@/sharedTypes/sharedTypes';
 import {
   setFetchIsLoading,
+  setRemoveCheck,
   setVisibleProgressModal,
+  setVisibleRemoveProgress,
   setWorkoutProgress,
 } from '@/store/features/courseSlice';
 import {
   getWorkoutProgress,
   removeWorkoutProgress,
-} from '@/services/progressApi/progressApi';
-import ProgressModalSuccess from '../ProgressModal/ProgressModalSuccess';
+} from '@/services/progress/progressApi';
+import { AxiosError } from 'axios';
+import ChekProgressModal from '../ChekProgressModal/ChekProgressModal';
+import { Bounce, toast } from 'react-toastify';
+import { catchError } from '@/hooks/funcToast';
 
 type WorkoutTypeProp = {
   workout: WorksType;
@@ -26,7 +30,6 @@ type WorkoutTypeProp = {
 };
 
 export default function Workout() {
-  const [isModalProgressOpen, setIsModalProgressOpen] = useState(false);
   const dispatch = useDispatch();
   const { token } = useAppSelector((state) => state.auth);
   const {
@@ -38,7 +41,7 @@ export default function Workout() {
     selectWorkoutId,
     visibleChekProgress,
     fetchIsLoading,
-  } = useAppSelector((state) => state.course);
+  } = useAppSelector((state) => state.courses);
 
   const [progressData, setProgressData] = useState<number[]>([]);
   const [progressExercise, setProgressExercise] = useState(false);
@@ -67,28 +70,8 @@ export default function Workout() {
   };
 
   const removeProgress = () => {
-    removeWorkoutProgress(token, selectCourseId, selectWorkoutId)
-      .then(() => {
-        console.log('Выполнился запрос на удаление');
-        return getWorkoutProgress(token, selectCourseId, selectWorkoutId);
-      })
-      .then((res) => {
-        dispatch(setWorkoutProgress(res));
-      })
-      .catch((error) => {
-        if (error instanceof AxiosError) {
-          if (error.message) {
-            alert(error.message);
-          } else if (error.request) {
-            alert('Отсутствует интернет. Попробуйте позже');
-          } else {
-            alert('Неизвестная ошибка');
-          }
-        }
-      })
-      .finally(() => {
-        dispatch(setFetchIsLoading(false));
-      });
+    dispatch(setVisibleRemoveProgress(true));
+    dispatch(setRemoveCheck(false));
   };
 
   return (
@@ -103,6 +86,14 @@ export default function Workout() {
             allowFullScreen
             width={1160}
             height={639}
+          ></iframe>
+          <iframe
+            className={styles.workoutTable__video}
+            src={`${selectedWorkout?.video}`}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            width={710}
+            height={410}
           ></iframe>
           <iframe
             className={styles.workoutMobile__video}
@@ -163,15 +154,11 @@ export default function Workout() {
         )}
       </div>
       {visibleProgressModal ? (
-        <ProgressModal
-          isOpen={isModalProgressOpen}
-          onClose={() => setIsModalProgressOpen(false)}
-          valuesNull={progressData}
-        />
+        <ProgressModal valuesNull={progressData} />
       ) : (
         <></>
       )}
-      {visibleChekProgress ? <ProgressModalSuccess /> : <></>}
+      {visibleChekProgress ? <ChekProgressModal /> : <></>}
     </div>
   );
 }
