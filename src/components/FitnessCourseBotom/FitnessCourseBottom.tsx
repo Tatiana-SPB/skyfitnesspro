@@ -47,7 +47,6 @@ export default function FitnessCourseBottom() {
     e.stopPropagation();
     addUserCourse(token, selectCourseId)
       .then((res) => {
-        console.log(res);
         return getUserInfo(token);
       })
       .then((response) => {
@@ -81,7 +80,6 @@ export default function FitnessCourseBottom() {
     e.stopPropagation();
     removeUserCourse(token, selectCourseId)
       .then((res) => {
-        console.log(res);
         return getUserInfo(token);
       })
       .then((response) => {

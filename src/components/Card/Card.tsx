@@ -63,7 +63,6 @@ export default function Card({
     if (token) {
       addUserCourse(token, course._id)
         .then((res) => {
-          console.log(res);
           return getUserInfo(token);
         })
         .then((response) => {
@@ -100,7 +99,6 @@ export default function Card({
     e.stopPropagation();
     removeUserCourse(token, course._id)
       .then((res) => {
-        console.log(res);
         return getUserInfo(token);
       })
       .then((response) => {

@@ -124,11 +124,9 @@ This is applied to:
 ### Store
 
 - [`store\store.ts`](C:\Users\user\Desktop\Все\Skypro\diploma-work\src\store\store.ts): Redux store setup
-- [`store\features\authSlice.ts`](C:\Users\user\Desktop\Все\Skypro\diploma-work\src\store\features\authSlice.ts): auth state 
+- [`store\features\authSlice.ts`](C:\Users\user\Desktop\Все\Skypro\diploma-work\src\store\features\authSlice.ts): auth state
 - [`store\features\courseSlice.ts`](C:\Users\user\Desktop\Все\Skypro\diploma-work\src\store\features\courseSlice.ts): course state
-
 
 ## Notes
 
 - State for auth and progress is persisted with `localStorage`.
-

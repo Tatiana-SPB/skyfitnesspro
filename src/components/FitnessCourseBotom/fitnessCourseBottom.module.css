@@ -181,6 +181,7 @@
 
 @media (max-width: 759px) {
   .fitnessCourse__adding {
+    margin-top: 160px;
     padding: 30px;
     border-radius: 30px;
     position: relative;

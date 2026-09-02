@@ -5,12 +5,16 @@ type initialStateType = {
   user: UserType | null;
   token: string;
   userName: string;
+  selectCourseId: string;
+  selectWorkoutId: string;
 };
 
 const initialState: initialStateType = {
   user: null,
   token: '',
   userName: '',
+  selectCourseId: '',
+  selectWorkoutId: '',
 };
 
 const authSlice = createSlice({
@@ -29,9 +33,13 @@ const authSlice = createSlice({
       state.user = null;
       state.token = '';
       state.userName = '';
+      state.selectCourseId = '';
+      state.selectWorkoutId = '';
       localStorage.removeItem('user');
       localStorage.removeItem('token');
       localStorage.removeItem('userName');
+      localStorage.removeItem('selectCourseId');
+      localStorage.removeItem('selectWorkoutId');
     },
     setUserName: (state, action: PayloadAction<string>) => {
       state.userName = action.payload;
