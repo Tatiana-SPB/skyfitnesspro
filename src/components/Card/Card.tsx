@@ -221,7 +221,7 @@ export default function Card({
             />
             <div>
               <p className={styles.parameters__description}>
-                {course.durationInDays}
+                {course.durationInDays} дней
               </p>
             </div>
           </div>
