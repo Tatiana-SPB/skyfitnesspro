@@ -1,41 +1,113 @@
 .header {
-  width: 100%;
+  max-width: 1160px;
+  padding-top: 50px;
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  -webkit-box-flex: 3;
-  -ms-flex-positive: 3;
-  flex-grow: 3;
-  padding: 50px 140px 0 140px;
+  position: relative;
+  padding-bottom: 60px;
 }
 
-.header__block {
-  display: flex;
-  gap: 15px;
-  flex-direction: column;
-}
-
-.header__descpiption {
-  font-family: Roboto;
-  font-weight: 400;
-  font-style: Regular;
+.header__title {
+  color: rgba(0, 0, 0, 1);
   font-size: 18px;
-  line-height: 110.00000000000001%;
+  font-weight: 400;
+  line-height: 110%;
   letter-spacing: 0px;
-  color: #000;
+  text-align: left;
+  padding-top: 10px;
+}
+
+.header__authUser {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.authUser__profile {
+  display: block;
+}
+
+.authUser__profileMobile {
+  display: none;
+}
+
+.authUser__container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
 }
 
 .header__button {
-  background-color: #bcec30;
   border-radius: 46px;
-  padding: 16px 26px;
-  display: inline-block;
-  color: #000;
-  border: none;
-  font-family: Roboto;
-  font-weight: 400;
+  background: rgba(188, 236, 48, 1);
+  border: 1px solid rgba(188, 236, 48, 1);
+  width: 103px;
+  height: 52px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 26px 16px 26px;
+  cursor: pointer;
+  color: rgba(0, 0, 0, 1);
+}
+
+.header__button:hover {
+  background: rgba(198, 255, 0, 1);
+  border: 1px solid rgba(198, 255, 0, 1);
+}
+
+.header__button:invalid {
+  color: rgba(153, 153, 153, 1);
+  background: rgba(247, 247, 247, 1);
+  border: 1px solid rgba(247, 247, 247, 1);
+}
+
+.header__button:active {
+  color: rgba(255, 255, 255, 1);
+  background: rgba(0, 0, 0, 1);
+  border: 1px solid rgba(0, 0, 0, 1);
+}
+
+.button__text {
   font-size: 18px;
-  line-height: 110.00000000000001%;
+  font-weight: 400;
+  line-height: 110%;
   letter-spacing: 0px;
+  text-align: center;
+}
+
+@media (max-width: 1439px) {
+  .header {
+    padding-bottom: 40px;
+  }
+
+  .header__authUser {
+    gap: 10px;
+  }
+
+  .authUser__profile {
+    display: none;
+  }
+
+  .authUser__profileMobile {
+    display: block;
+  }
+
+  .header__button {
+    width: 83px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 759px) {
+  .authUser__name {
+    display: none;
+  }
+
+  .header__title {
+    display: none;
+  }
 }

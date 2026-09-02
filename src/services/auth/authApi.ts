@@ -1,52 +1,55 @@
 import axios from 'axios';
-import { BASE_URL } from '@/services/constants';
+import { BASE_URL } from '../constants';
+import { UserType } from '@/sharedTypes/types';
 
-type authUserProps = {
+type signInTypeProp = {
   email: string;
   password: string;
 };
 
-type authUserReturn = {
-  email: string;
-  _id: number;
+type signInReturnType = {
+  token: string;
 };
 
-type regUserProps = {
+type signUpTypeProp = {
   email: string;
   password: string;
 };
 
-export const authUser = (data: authUserProps): Promise<authUserReturn> => {
-  return axios.post(BASE_URL + '/auth/login', data, {
-    headers: {
-      'content-type': 'application/json',
-    },
-  });
+type signUpReturnType = {
+  message: string;
 };
 
-export const regUser = (data: regUserProps): Promise<authUserReturn> => {
-  return axios.post(BASE_URL + '/auth/register', data, {
-    headers: {
-      'content-type': 'application/json',
-    },
-  });
-};
-/*
-type accessTokenType = {
-  access: string;
-};
-
-type refreshTokensType = {
-  refresh: string;
-};
-type tokensType = accessTokenType & refreshTokensType;
-
-export const getTokens = (data: authUserProps): Promise<tokensType> => {
-  return axios.post(BASE_URL + '/user/token/', data).then((res) => res.data);
-};
-
-export const refreshToken = (refresh: string): Promise<accessTokenType> => {
+export const signIn = (data: signInTypeProp): Promise<signInReturnType> => {
   return axios
-    .post(BASE_URL + '/user/token/refresh/', { refresh })
-    .then((res) => res.data);
-};*/
+    .post(BASE_URL + '/api/fitness/auth/login', data, {
+      headers: {
+        'content-type': '',
+      },
+    })
+    .then((res) => {
+      return res.data;
+    });
+};
+
+export const signUp = (data: signUpTypeProp): Promise<signUpReturnType> => {
+  return axios
+    .post(BASE_URL + '/api/fitness/auth/register', data, {
+      headers: {
+        'content-type': '',
+      },
+    })
+    .then((res) => {
+      return res.data.message;
+    });
+};
+
+export const getUserInfo = (token: string): Promise<UserType> => {
+  return axios(BASE_URL + `/api/fitness/users/me`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }).then((res) => {
+    return res.data.user;
+  });
+};
